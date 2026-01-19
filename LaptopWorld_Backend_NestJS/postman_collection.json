@@ -1,0 +1,635 @@
+{
+    "info": {
+        "name": "Laptop Store API",
+        "description": "API collection for Laptop Store Backend",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:5000/api",
+            "type": "string"
+        },
+        {
+            "key": "accessToken",
+            "value": "",
+            "type": "string"
+        }
+    ],
+    "auth": {
+        "type": "bearer",
+        "bearer": [
+            {
+                "key": "token",
+                "value": "{{accessToken}}",
+                "type": "string"
+            }
+        ]
+    },
+    "item": [
+        {
+            "name": "Authentication",
+            "item": [
+                {
+                    "name": "Register",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"full_name\": \"Nguyễn Văn A\",\n  \"email\": \"user@example.com\",\n  \"password\": \"Password123!\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/auth/register",
+                            "host": [ "{{baseUrl}}" ],
+                            "path": [ "auth", "register" ]
+                        }
+                    }
+                },
+                {
+                    "name": "Login",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "if (pm.response.code === 200) {",
+                                    "    const response = pm.response.json();",
+                                    "    pm.collectionVariables.set('accessToken', response.data.access_token);",
+                                    "}"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"Password123!\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/auth/login",
+                            "host": [ "{{baseUrl}}" ],
+                            "path": [ "auth", "login" ]
+                        }
+                    }
+                },
+                {
+                    "name": "Verify Email",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/auth/verify-email?token=verification_token_here",
+                            "host": [ "{{baseUrl}}" ],
+                            "path": [ "auth", "verify-email" ],
+                            "query": [
+                                {
+                                    "key": "token",
+                                    "value": "verification_token_here"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Forgot Password",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"email\": \"user@example.com\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/auth/forgot-password",
+                            "host": [ "{{baseUrl}}" ],
+                            "path": [ "auth", "forgot-password" ]
+                        }
+                    }
+                },
+                {
+                    "name": "Reset Password",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"token\": \"reset_token_here\",\n  \"password\": \"NewPassword123!\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/auth/reset-password",
+                            "host": [ "{{baseUrl}}" ],
+                            "path": [ "auth", "reset-password" ]
+                        }
+                    }
+                },
+                {
+                    "name": "Refresh Token",
+                    "request": {
+                        "method": "POST",
+                        "url": {
+                            "raw": "{{baseUrl}}/auth/refresh-token",
+                            "host": [ "{{baseUrl}}" ],
+                            "path": [ "auth", "refresh-token" ]
+                        }
+                    }
+                },
+                {
+                    "name": "Logout",
+                    "request": {
+                        "method": "POST",
+                        "url": {
+                            "raw": "{{baseUrl}}/auth/logout",
+                            "host": [ "{{baseUrl}}" ],
+                            "path": [ "auth", "logout" ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Users",
+            "item": [
+                {
+                    "name": "Get Profile",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/users/me",
+                            "host": [ "{{baseUrl}}" ],
+                            "path": [ "users", "me" ]
+                        }
+                    }
+                },
+                {
+                    "name": "Update Profile",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"full_name\": \"Nguyễn Văn B\",\n  \"phone\": \"0987654321\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/users/me/profile",
+                            "host": [ "{{baseUrl}}" ],
+                            "path": [ "users", "me", "profile" ]
+                        }
+                    }
+                },
+                {
+                    "name": "Update Avatar",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"avatar_url\": \"https://example.com/avatar.jpg\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/users/me/avatar",
+                            "host": [ "{{baseUrl}}" ],
+                            "path": [ "users", "me", "avatar" ]
+                        }
+                    }
+                },
+                {
+                    "name": "Change Password",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"current_password\": \"OldPassword123!\",\n  \"new_password\": \"NewPassword123!\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/users/me/password",
+                            "host": [ "{{baseUrl}}" ],
+                            "path": [ "users", "me", "password" ]
+                        }
+                    }
+                },
+                {
+                    "name": "Seed Admin",
+                    "request": {
+                        "method": "POST",
+                        "url": {
+                            "raw": "{{baseUrl}}/users/seed/admin",
+                            "host": [ "{{baseUrl}}" ],
+                            "path": [ "users", "seed", "admin" ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Products",
+            "item": [
+                {
+                    "name": "Get Products",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/products?page=1&limit=10&category_id=1&min_price=1000000&max_price=50000000&sort=price_asc",
+                            "host": [ "{{baseUrl}}" ],
+                            "path": [ "products" ],
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "10"
+                                },
+                                {
+                                    "key": "category_id",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "min_price",
+                                    "value": "1000000"
+                                },
+                                {
+                                    "key": "max_price",
+                                    "value": "50000000"
+                                },
+                                {
+                                    "key": "sort",
+                                    "value": "price_asc"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Search Products",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/products/search/by-keyword?keyword=macbook&page=1&limit=10",
+                            "host": [ "{{baseUrl}}" ],
+                            "path": [ "products", "search", "by-keyword" ],
+                            "query": [
+                                {
+                                    "key": "keyword",
+                                    "value": "macbook"
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "10"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Product Detail",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/products/1",
+                            "host": [ "{{baseUrl}}" ],
+                            "path": [ "products", "1" ]
+                        }
+                    }
+                },
+                {
+                    "name": "Create Product (Admin)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"MacBook Pro 14 inch M3\",\n  \"description\": \"Laptop cao cấp từ Apple với chip M3 mạnh mẽ\",\n  \"price\": 45000000,\n  \"sale_price\": 42000000,\n  \"stock_quantity\": 10,\n  \"category_id\": 1,\n  \"brand_id\": 1,\n  \"images\": [\"image1.jpg\", \"image2.jpg\"],\n  \"specifications\": {\n    \"cpu\": \"Apple M3\",\n    \"ram\": \"16GB\",\n    \"storage\": \"512GB SSD\",\n    \"display\": \"14 inch Retina\",\n    \"graphics\": \"Integrated\"\n  }\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/products",
+                            "host": [ "{{baseUrl}}" ],
+                            "path": [ "products" ]
+                        }
+                    }
+                },
+                {
+                    "name": "Update Product (Admin)",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"MacBook Pro 14 inch M3 Updated\",\n  \"price\": 46000000\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/products/1",
+                            "host": [ "{{baseUrl}}" ],
+                            "path": [ "products", "1" ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Categories",
+            "item": [
+                {
+                    "name": "Get Categories",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/categories?page=1&limit=10&is_active=true",
+                            "host": [ "{{baseUrl}}" ],
+                            "path": [ "categories" ],
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "10"
+                                },
+                                {
+                                    "key": "is_active",
+                                    "value": "true"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Category Detail",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/categories/1",
+                            "host": [ "{{baseUrl}}" ],
+                            "path": [ "categories", "1" ]
+                        }
+                    }
+                },
+                {
+                    "name": "Create Category (Admin)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Laptop Gaming\",\n  \"description\": \"Laptop chuyên game\",\n  \"image_url\": \"gaming-laptop.jpg\",\n  \"parent_id\": 1\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/categories",
+                            "host": [ "{{baseUrl}}" ],
+                            "path": [ "categories" ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Cart",
+            "item": [
+                {
+                    "name": "Get Cart",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/cart",
+                            "host": [ "{{baseUrl}}" ],
+                            "path": [ "cart" ]
+                        }
+                    }
+                },
+                {
+                    "name": "Add to Cart",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"product_id\": 1,\n  \"quantity\": 2\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/cart/items",
+                            "host": [ "{{baseUrl}}" ],
+                            "path": [ "cart", "items" ]
+                        }
+                    }
+                },
+                {
+                    "name": "Update Cart Item",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"quantity\": 3\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/cart/1",
+                            "host": [ "{{baseUrl}}" ],
+                            "path": [ "cart", "1" ]
+                        }
+                    }
+                },
+                {
+                    "name": "Remove from Cart",
+                    "request": {
+                        "method": "DELETE",
+                        "url": {
+                            "raw": "{{baseUrl}}/cart/1",
+                            "host": [ "{{baseUrl}}" ],
+                            "path": [ "cart", "1" ]
+                        }
+                    }
+                },
+                {
+                    "name": "Merge Guest Cart",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "[\n  {\n    \"product_id\": 1,\n    \"quantity\": 2\n  },\n  {\n    \"product_id\": 2,\n    \"quantity\": 1\n  }\n]"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/cart/merge",
+                            "host": [ "{{baseUrl}}" ],
+                            "path": [ "cart", "merge" ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Orders",
+            "item": [
+                {
+                    "name": "Get My Orders",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/orders/me",
+                            "host": [ "{{baseUrl}}" ],
+                            "path": [ "orders", "me" ]
+                        }
+                    }
+                },
+                {
+                    "name": "Create Order",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"shipping_address_id\": 1,\n  \"payment_method_id\": 1,\n  \"note\": \"Giao hàng giờ hành chính\",\n  \"items\": [\n    {\n      \"product_id\": 1,\n      \"quantity\": 2,\n      \"price\": 42000000\n    }\n  ]\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/orders",
+                            "host": [ "{{baseUrl}}" ],
+                            "path": [ "orders" ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Order Detail",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/orders/1",
+                            "host": [ "{{baseUrl}}" ],
+                            "path": [ "orders", "1" ]
+                        }
+                    }
+                },
+                {
+                    "name": "Cancel Order",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"reason\": \"Đổi ý không mua nữa\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/orders/1/cancel",
+                            "host": [ "{{baseUrl}}" ],
+                            "path": [ "orders", "1", "cancel" ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Order Status History",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/orders/1/status-history",
+                            "host": [ "{{baseUrl}}" ],
+                            "path": [ "orders", "1", "status-history" ]
+                        }
+                    }
+                },
+                {
+                    "name": "Update Order Status (Admin)",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"status\": \"confirmed\",\n  \"note\": \"Đơn hàng đã được xác nhận\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/orders/1/status",
+                            "host": [ "{{baseUrl}}" ],
+                            "path": [ "orders", "1", "status" ]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}
